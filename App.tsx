@@ -1,45 +1,61 @@
-/**
- * Sample React Native App
- * https://github.com/facebook/react-native
- *
- * @format
- */
+import React, { useState } from 'react'
+import { TextInput, View, StyleSheet, Button, Text } from 'react-native'
 
-import { NewAppScreen } from '@react-native/new-app-screen';
-import { StatusBar, StyleSheet, useColorScheme, View } from 'react-native';
-import {
-  SafeAreaProvider,
-  useSafeAreaInsets,
-} from 'react-native-safe-area-context';
 
 function App() {
-  const isDarkMode = useColorScheme() === 'dark';
+
+  const [text, setText] = useState('')
+  const isTextPresent = text.length > 0
+
+
+  const textHandler = (e: any) => {
+    setText(e)
+  }
+
+  const clearText = () => {
+    setText('')
+  }
 
   return (
-    <SafeAreaProvider>
-      <StatusBar barStyle={isDarkMode ? 'light-content' : 'dark-content'} />
-      <AppContent />
-    </SafeAreaProvider>
-  );
+    <>
+      <View style={styles.container}>
+        <TextInput value={text} onChangeText={textHandler} style={styles.mainInput} />
+          <Text style={styles.countStyles}>
+             {text.length > 20 ? <Text style={styles.maxLength}>Text length Exeeded: ( {text.length} )</Text>  : `Character: ${text.length}`}
+          </Text>
+        <Button disabled={isTextPresent ? false : true} onPress={clearText} title='Clear' />
+      </View>
+    </>
+  )
 }
 
-function AppContent() {
-  const safeAreaInsets = useSafeAreaInsets();
+export default App
 
-  return (
-    <View style={styles.container}>
-      <NewAppScreen
-        templateFileName="App.tsx"
-        safeAreaInsets={safeAreaInsets}
-      />
-    </View>
-  );
-}
 
 const styles = StyleSheet.create({
   container: {
     flex: 1,
+    backgroundColor: 'black',
+    justifyContent: 'center',
+    alignItems: 'center'
   },
-});
 
-export default App;
+  mainInput: {
+    width: '80%',
+    borderWidth: 1,
+    borderColor: 'gray',
+    marginBottom: 20,
+    color: 'white'
+  },
+
+  countStyles: {
+    color: 'white',
+    marginBottom: 20,
+    fontWeight: '800',
+    fontSize: 20
+  },
+
+  maxLength: {
+    color: 'red'
+  }
+})
